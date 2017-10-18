@@ -1,6 +1,6 @@
 # Helpful Recipes 
 
-### Bulk-delete BQ Tables
+### Bulk-delete BigQuery Datasets
 
 To delete a bunch of bigquery datasets, do this at a bash prompt, replacing `temp_dataset_` with whatever match string you want.
 
