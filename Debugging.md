@@ -15,8 +15,6 @@ class BigQueryDatePartitionedSink(DatePartitionedFileSink):
                  test_client=None, temp_shards_per_day=0):
 
         self.temp_shards_per_day = temp_shards_per_day or DEFAULT_TEMP_SHARDS_PER_DAY
-
-        # ERROR!  TableReference returned by decode_table_ref() does not pickle!
         self.table_reference = decode_table_ref(table, dataset, project)
         self.project_id = project or self.table_reference.projectId
 
@@ -24,6 +22,8 @@ class BigQueryDatePartitionedSink(DatePartitionedFileSink):
         self.table_schema_dict = WriteToBigQuery.table_schema_to_dict(parse_table_schema(schema))
         self.create_disposition = create_disposition
         self.write_disposition = write_disposition
+
+        # ERROR!  BigQueryWrapper does not pickle!
         self.client=BigQueryWrapper()
 
 ```
