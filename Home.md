@@ -13,3 +13,7 @@ Then after you are happy with the output, delete `echo` and run it for real
 ```console
 bq show --format=prettyjson bigquery-public-data:san_francisco.bikeshare_trips | jq '.schema'
 ```
+### Export data from a query
+- First, run the query and save the result to a bq table
+- Then export to GCS as newline json
+- Then download the result
