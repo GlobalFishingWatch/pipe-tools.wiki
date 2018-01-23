@@ -23,7 +23,7 @@ Here is how I got it to work
 ### Bigquery external table
 Create a bigquery table and point it to the the google sheet.  Test in the browser to make sure that you can query it there
 Now try to query it from the command line, and you should get an error like this
-```
+```console
 $ bq query "select mmsi from [world-fishing-827:pipe_reference.test]"
 Waiting on bqjob_r7fddd0ed9a41db82_0000016120f64fa0_1 ... (0s) Current status: DONE   
 BigQuery error in query operation: Error processing job
@@ -38,8 +38,33 @@ Create a GCP service account that will be used to run the GCE instance.  Make su
 Create a google group and share read access to your google sheet with that group.
 Add the service account email to the group
 
+### Using the service account locally
+There is probably a better way to do this, but here is how I got it to work
+- create and download a p12 key for your service account
+- run bq using the service account like this
+```console
+#!/bin/bash
 
+QUERY="select mmsi from [world-fishing-827:pipe_reference.test]"
 
-- gdrive scope in gce instance
+bq query \
+  --service_account=airflow-service-account@world-fishing-827.iam.gserviceaccount.com \
+  --service_account_credential_file=bq_credential \
+  --service_account_private_key_file=gfw-google-973cac6fed20.p12 \
+  "${QUERY}"
+```
 
-gcloud beta compute  instances set-scopes pre-test --zone=us-west1-a --scopes https://www.googleapis.com/auth/drive https://www.googleapis.com/auth/cloud-platform
+### GCE instance 
+For a GCE instance, you need to add the gdrive scope to the instance.  You can do it like this
+
+```console 
+gcloud beta compute  instances set-scopes SERVERNAME \
+  --scopes https://www.googleapis.com/auth/drive,https://www.googleapis.com/auth/cloud-platform
+```
+
+Then when you ssh in and run 
+```console
+bq query "select * from [TABLE]"
+```
+it should work
+
