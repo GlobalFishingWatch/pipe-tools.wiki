@@ -53,6 +53,10 @@ bq query \
   --service_account_private_key_file=gfw-google-973cac6fed20.p12 \
   "${QUERY}"
 ```
+You can also make it the default auth for all gcloud actions including `bq` with something like
+```console
+gcloud auth activate-service-account airflow-service-account@world-fishing-827.iam.gserviceaccount.com --key-file=gfw-google-973cac6fed20.p12
+```
 
 ### GCE instance 
 For a GCE instance, you need to add the gdrive scope to the instance.  You can do it like this
