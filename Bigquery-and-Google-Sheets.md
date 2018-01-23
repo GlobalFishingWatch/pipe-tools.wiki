@@ -23,7 +23,8 @@ Here is how I got it to work
 ### Bigquery external table
 Create a bigquery table and point it to the the google sheet.  Test in the browser to make sure that you can query it there
 Now try to query it from the command line, and you should get an error like this
-```$ bq query "select mmsi from [world-fishing-827:pipe_reference.test]"
+```
+$ bq query "select mmsi from [world-fishing-827:pipe_reference.test]"
 Waiting on bqjob_r7fddd0ed9a41db82_0000016120f64fa0_1 ... (0s) Current status: DONE   
 BigQuery error in query operation: Error processing job
 'world-fishing-827:bqjob_r7fddd0ed9a41db82_0000016120f64fa0_1': Access Denied:
