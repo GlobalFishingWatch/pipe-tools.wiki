@@ -5,6 +5,9 @@ https://cloud.google.com/blog/big-data/2017/09/how-to-crunch-your-business-data-
 ## Authentication Issues
 When using the command line tools and/or connecting from gce instances, you need to be able authenticate to GSuite. To do this you need to set up a few things
 
-- google group or auth
+### Google group for authentication
+Create a google group and share your google sheet with that group.
+
+
 - service account
 - gdrive scope in gce instance
