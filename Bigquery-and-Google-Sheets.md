@@ -21,7 +21,7 @@ The `bq` tools does *NOT* request GDRIVE scope using the default authentication 
 Here is how I got it to work
 
 ### Bigquery external table
-Create a bigquery table and point it to the the google sheet.  Test in the browser to make sure that you can query it there
+Create a bigquery table and point it to the the google sheet.  Test in the browser to make sure that you can query it there. 
 Now try to query it from the command line, and you should get an error like this
 ```console
 $ bq query "select mmsi from [world-fishing-827:pipe_reference.test]"
