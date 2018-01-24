@@ -24,7 +24,7 @@ Here is how I got it to work
 Create a bigquery table and point it to the the google sheet.  Test in the browser to make sure that you can query it there. 
 Now try to query it from the command line, and you should get an error like this
 ```console
-$ bq query "select mmsi from [world-fishing-827:pipe_reference.test]"
+$ bq query "select mmsi from [PROJECT_ID:pipe_reference.test]"
 Waiting on bqjob_r7fddd0ed9a41db82_0000016120f64fa0_1 ... (0s) Current status: DONE   
 BigQuery error in query operation: Error processing job
 'world-fishing-827:bqjob_r7fddd0ed9a41db82_0000016120f64fa0_1': Access Denied:
@@ -45,17 +45,17 @@ There is probably a better way to do this, but here is how I got it to work
 ```console
 #!/bin/bash
 
-QUERY="select mmsi from [world-fishing-827:pipe_reference.test]"
+QUERY="select mmsi from [PROJECT_ID:pipe_reference.test]"
 
 bq query \
-  --service_account=airflow-service-account@world-fishing-827.iam.gserviceaccount.com \
+  --service_account=SERVICE_ACCOUNT@PROJECT_ID.iam.gserviceaccount.com \
   --service_account_credential_file=bq_credential \
-  --service_account_private_key_file=gfw-google-973cac6fed20.p12 \
+  --service_account_private_key_file=PRIVATE_KEY.p12 \
   "${QUERY}"
 ```
 You can also make it the default auth for all gcloud actions including `bq` with something like
 ```console
-gcloud auth activate-service-account airflow-service-account@world-fishing-827.iam.gserviceaccount.com --key-file=gfw-google-973cac6fed20.p12
+gcloud auth activate-service-account SERVICE_ACCOUNT@PROJET_ID.iam.gserviceaccount.com --key-file=PRIVATE_KEY.p12
 ```
 
 ### GCE instance 
