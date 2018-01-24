@@ -59,7 +59,7 @@ gcloud auth activate-service-account SERVICE_ACCOUNT@PROJET_ID.iam.gserviceaccou
 ```
 
 ### GCE instance 
-For a GCE instance, you need to add the gdrive scope to the instance.  You can do it like this
+For a GCE instance, set up the instance to use the service account described above, and then you need to add the gdrive scope to the instance.  You can do it like this
 
 ```console 
 gcloud beta compute  instances set-scopes SERVERNAME \
