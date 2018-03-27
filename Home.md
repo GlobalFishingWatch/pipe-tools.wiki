@@ -9,6 +9,12 @@ for i in $(bq ls -n 9999  | grep temp_dataset_ | awk '{print $1}'); do echo bq r
 ```
 Then after you are happy with the output, delete `echo` and run it for real
 
+### Bulk-delete BigQuery Tables in parallel
+```console
+bq ls -n 9999 PROJECT:DATASET | grep TABLE_PATTERN | awk '{print $1}' | xargs -P 8 -I{} bq rm -f DATASET.{}
+```
+`-P 8` runs 8 processes in parallel
+
 ### get the schema from an existing Bigquery table
 ```console
 bq show --format=prettyjson bigquery-public-data:san_francisco.bikeshare_trips | jq '.schema'
